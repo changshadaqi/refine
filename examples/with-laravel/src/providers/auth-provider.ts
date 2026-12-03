@@ -63,6 +63,10 @@ export const authProvider: AuthProvider = {
   },
 
   logout: async () => {
+    if (!localStorage.getItem(TOKEN_KEY)) {
+      return { success: true, redirectTo: "/login" };
+    }
+
     try {
       await request("/logout", { method: "POST" });
     } catch {
@@ -71,7 +75,9 @@ export const authProvider: AuthProvider = {
       localStorage.removeItem(TOKEN_KEY);
     }
 
-    return { success: true, redirectTo: "/login" };
+    window.location.replace("/login");
+
+    return { success: true };
   },
 
   check: async () => {
@@ -91,6 +97,10 @@ export const authProvider: AuthProvider = {
   },
 
   getIdentity: async () => {
+    if (!localStorage.getItem(TOKEN_KEY)) {
+      return null;
+    }
+
     try {
       const payload = await request("/user");
 
@@ -103,9 +113,7 @@ export const authProvider: AuthProvider = {
   getPermissions: async () => null,
 
   onError: async (error) => {
-    if (error?.statusCode === 401) {
-      localStorage.removeItem(TOKEN_KEY);
-
+    if (error?.statusCode === 401 && localStorage.getItem(TOKEN_KEY)) {
       return { logout: true, redirectTo: "/login" };
     }
 

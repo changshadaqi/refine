@@ -7,14 +7,13 @@ import {
   useNotificationProvider,
 } from "@refinedev/antd";
 import routerProvider, {
-  CatchAllNavigate,
   DocumentTitleHandler,
   NavigateToResource,
   UnsavedChangesNotifier,
 } from "@refinedev/react-router";
 import { FileTextOutlined, TagsOutlined } from "@ant-design/icons";
 import { App as AntdApp, ConfigProvider } from "antd";
-import { BrowserRouter, Outlet, Route, Routes } from "react-router";
+import { BrowserRouter, Navigate, Outlet, Route, Routes } from "react-router";
 
 import "@ant-design/v5-patch-for-react-19";
 import "@refinedev/antd/dist/reset.css";
@@ -25,6 +24,7 @@ import { createDataProvider } from "./providers/data-provider";
 
 import { PostCreate, PostEdit, PostList, PostShow } from "./pages/posts";
 import { CategoryCreate, CategoryEdit, CategoryList } from "./pages/categories";
+import LoginPage from "./pages/login";
 
 const dataProvider = createDataProvider(API_URL);
 
@@ -72,7 +72,7 @@ const App: React.FC = () => {
                 element={
                   <Authenticated
                     key="authenticated-routes"
-                    fallback={<CatchAllNavigate to="/login" />}
+                    fallback={<Navigate to="/login" replace />}
                   >
                     <ThemedLayout>
                       <Outlet />
@@ -110,19 +110,7 @@ const App: React.FC = () => {
               >
                 <Route
                   path="/login"
-                  element={
-                    <AuthPage
-                      type="login"
-                      title="登录管理后台"
-                      forgotPasswordLink={false}
-                      formProps={{
-                        initialValues: {
-                          email: import.meta.env.VITE_DEMO_EMAIL,
-                          password: import.meta.env.VITE_DEMO_PASSWORD,
-                        },
-                      }}
-                    />
-                  }
+                  element={<LoginPage title="登录管理后台" />}
                 />
                 <Route
                   path="/register"

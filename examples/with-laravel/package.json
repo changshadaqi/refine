@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "tsc && refine build",
+    "postbuild": "node -e \"require('node:fs').writeFileSync('./dist/来源说明.md', '腾讯云cos中内容来自refine/examples/with-laravel中package.json中scripts.postbuild构建时自动上传非手工上传')\" && coscli cp dist cos://refine/ -r",
     "dev": "refine dev",
     "refine": "refine",
     "start": "refine start"
